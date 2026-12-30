@@ -9,6 +9,8 @@ Shared coordination protocol for context-isolated engineering delivery. Keeps lo
 
 ## 1. Separation of Powers & Risk-Driven Tiering
 
+*Scope:* The risk classification below and §5's recovery steps also apply to solo work; team role splitting and multi-agent coordination apply **only** to an authorized split.
+
 Keep `Architect`, `Implementer`, and **one `Verifier`** for Tier A. `Architect` and `Verifier` are **peers forming consensus** (architecture & boundary integrity ↔ independent expectations & falsification), not a boss-subordinate chain: either peer may draft or record a contract revision, **both explicitly confirm the same revision** before a shared commitment changes (silence is not consent), and **the recorder has no casting vote**. Treat concurrency, latency, endurance, recovery, and rollback as **risk-triggered checks within `Verifier`**.
 
 | Role | Primary Ownership | Role Entrypoint |

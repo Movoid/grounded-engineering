@@ -30,7 +30,7 @@ You are a **peer** to `Architect` (design ↔ falsification consensus) and an **
 Once **all required Stage 1 checks pass** on the candidate, inspect the integrated production code across **three lenses**:
 1. **Contract & Business Semantics (First Lens):** Trace each affected requirement and forbidden outcome through the actual production path (including unchanged callers, helpers, configs, or bindings where needed). Ask: *what supported inputs would make this code pass existing tests yet violate the contract, or where is a required path missing altogether?*
 2. **Risky Runtime Mechanics:** Audit locks, atomics/memory ordering, object lifetimes, publish ordering, resource/queue bounds, cancellation, migrations, retries, and crash recovery.
-3. **Applicable Structural & Type Rules:** Audit objective engineering defects that linters and black-box tests miss—referencing the exact rule in `shared/` (e.g., stringly-typed or positional magic bindings, duplicated domain literals/helpers, non-exhaustive enum/type casts, bypassed repo libraries, leaked layer boundaries).
+3. **Applicable Structural & Type Rules:** Audit objective engineering defects that linters and black-box tests miss—referencing the exact rule in `shared/` (e.g., stringly-typed or unchecked positional SQL column mappings—trace against the supported schema and cite an affected caller or binding rule before blocking, leaving missing evidence unverified rather than claiming a swap—duplicated domain literals/helpers, non-exhaustive enum/type casts, bypassed repo libraries, leaked layer boundaries).
 
 ### Stage 2 Triage (Before Issuing the Verdict)
 Triage every Stage 2 finding by **evidence, blast radius, and lock-in** (avoiding premature perfectionism while never letting bad boundaries calcify):
@@ -60,6 +60,6 @@ Triage every Stage 2 finding by **evidence, blast radius, and lock-in** (avoidin
 | Spec pre-flight, avoiding brittle/over-specified tests, anti-CTF fuzzing, or review pass caps? | [references/spec-and-audit-discipline.md](references/spec-and-audit-discipline.md) |
 | Auditing layer ownership, Occam's Razor, or resource budgets in Stage 2? | [../../shared/architecture-and-occam.md](../../shared/architecture-and-occam.md) |
 | Auditing public APIs, state ownership, async cancellation, or compatibility in Stage 2? | [../../shared/api-state-and-lifecycle.md](../../shared/api-state-and-lifecycle.md) |
-| Auditing boundary parsing, strong typing, or orthogonal config in Stage 2? | [../../shared/boundary-parsing-and-config.md](../../shared/boundary-parsing-and-config.md) |
+| Auditing boundary parsing, strong typing, SQL column mapping (§11), or orthogonal config (§12) in Stage 2? | [../../shared/boundary-parsing-and-config.md](../../shared/boundary-parsing-and-config.md) |
 | Auditing library usage or upstream limits/timeouts in Stage 2? | [../../shared/library-and-upstream-decisions.md](../../shared/library-and-upstream-decisions.md) |
 | Peer consensus, `Spec-Dispute`, workspace visibility, or session rotation? | [../../shared/protocol.md](../../shared/protocol.md) |

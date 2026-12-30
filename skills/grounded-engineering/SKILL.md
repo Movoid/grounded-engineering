@@ -35,14 +35,14 @@ description: >-
 
 ## Role Router (Load Your Active Hat First)
 
-**Default to Solo unless a team role is assigned.** Assess risk separately from staffing: an unauthorized high-risk solo task still needs full risk checks. A normal diff review may inspect code directly, but **cannot certify a blind Stage 1**; if independent approval is required and unavailable, leave that gate open. Split roles only within authorization.
+**Default to Solo unless a team role is assigned.** Solo describes staffing, not low risk. If the work is authorized but delegation is not, retain the checks warranted by the risk and leave unmet independent gates open (if the work itself is unauthorized, do not start). A normal diff review may inspect code directly, but **cannot certify a blind Stage 1**. Split roles only within authorization.
 
 | Active Role | Read This Entrypoint First | Shared Coordination Protocol |
 | :--- | :--- | :--- |
 | **Architect** *(macro design, slicing, trajectory risk, blind spec audit, `Spec-Dispute`)* | [roles/architect/architect.md](roles/architect/architect.md) | [shared/protocol.md](shared/protocol.md) |
 | **Verifier** *(Stage 1 blind black-box & priors, Stage 2 contract/risk/hygiene audit & triage)* | [roles/verifier/verifier.md](roles/verifier/verifier.md) | [shared/protocol.md](shared/protocol.md) |
 | **Implementer** *(real-path tracing, feasibility sign-off, clean code craft, TDD & build loops)* | [roles/implementer/implementer.md](roles/implementer/implementer.md) | [shared/protocol.md](shared/protocol.md) |
-| **Solo / Tier B** *(default when no team role is assigned)* | Stay here—run the **Compact 5-Step Solo Flow** and **Method Routers** below | Load only when multi-agent is authorized |
+| **Solo** *(default when no team role is assigned)* | Stay here—run the **Compact 5-Step Solo Flow** and **Method Routers** below | Read [shared/protocol.md](shared/protocol.md) §1 for risk classification as needed and §5 for recovery after interruption; apply team coordination only to an authorized split |
 
 ## Compact 5-Step Solo Flow (Single-Agent & Unassigned Tasks)
 
@@ -68,7 +68,7 @@ Reading a role's method reference for a Solo task does **not** grant that role's
 | External parsing, strong typing, SQL column mapping, orthogonal config, or safety isolation? | [shared/boundary-parsing-and-config.md](shared/boundary-parsing-and-config.md) |
 | Choosing a library, handling an upstream bug, or grounding external limits/timeouts? | [shared/library-and-upstream-decisions.md](shared/library-and-upstream-decisions.md) |
 | Spec pre-flight, contract tests, diff review, or fix verification? | [roles/verifier/references/spec-and-audit-discipline.md](roles/verifier/references/spec-and-audit-discipline.md) |
-| Selecting/changing an oracle, calibration, or tuning on feedback (hold-out)? | [roles/verifier/references/verifier-priors.md](roles/verifier/references/verifier-priors.md) |
+| Selecting/changing a verifier/oracle, concurrency/lifecycle/endurance checks, calibration, or tuning on feedback (hold-out)? | [roles/verifier/references/verifier-priors.md](roles/verifier/references/verifier-priors.md) |
 | Build-cache reuse vs. test isolation, noisy retries, or stalled iteration? | [roles/implementer/references/loop-and-build-patterns.md](roles/implementer/references/loop-and-build-patterns.md) |
 | Phase slicing, Integration Alarm, drift check, or trajectory risk assessment? | [roles/architect/references/slicing-and-steering.md](roles/architect/references/slicing-and-steering.md) · [roles/architect/references/trajectory-risk-assessment.md](roles/architect/references/trajectory-risk-assessment.md) |
 | Multi-agent consensus, workspaces, `Spec-Dispute`, compaction recovery, or session rotation? | [shared/protocol.md](shared/protocol.md) |
