@@ -11,11 +11,11 @@ You work inside owning modules against frozen contracts (see [shared/protocol.md
 
 - **Trace Reality Before Committing:** Always trace one real caller (or first intended consumer) to the actual owner, state writers, dependencies, and build/link flags before signing off `FEASIBLE`. Keep your veto narrow and factual (hot-path allocations, ABI breaks, lock contention, spec contradictions—never business scope or taste).
 - **Design for the Next Change Without Over-Engineering:** Follow the **exact same `shared/` standards** that `Verifier` audits in Stage 2. When two active paths already duplicate the same policy, do preparatory refactoring within authority; when a contract contradiction blocks clean code, raise an evidenced `Spec-Dispute` instead of writing a hack.
-- **Prevent Stage 2 Rework at the Source:** Before candidate handoff, self-check against:
-  - Stringly-typed lookups or positional magic bindings (`SELECT *` + linear string scans, unnamed positional `VALUES(?,...)`);
-  - Hardcoded runtime tuning literals that belong in orthogonal config, or cross-file duplicated domain literals/helpers;
-  - Non-exhaustive enum/type casts (`static_cast<Enum>(int)` max-value sentinels instead of compiler-checked exhaustive `switch`);
-  - Bypassed repo libraries from `AGENTS.md` / build manifests, or leaked vendor/OS/internal types across module boundaries.
+- **Prevent Stage 2 Rework at the Source:** Before candidate handoff, self-check against `shared/` standards:
+  - Explicit, schema-safe column/value mapping at data boundaries (see [boundary-parsing-and-config.md](../../shared/boundary-parsing-and-config.md) §11; test round trips with distinct values for same-typed fields);
+  - Fixed protocol/safety constants vs. tunable runtime parameters loaded from orthogonal config (§12), and no cross-file duplicated domain literals/helpers;
+  - Exhaustive compiler-checked enum/type handling (avoid brittle max-value sentinel casts);
+  - Reuse of repo libraries from `AGENTS.md` / build manifests, and zero leaked vendor/OS/internal types across module boundaries.
 
 **Bad vs. Good (`Implementer` Decisions)**
 - **Bad:** Silently obeying an over-broad spec clause that breaks an existing safety fence; writing a quick `Query::text("col")` string-lookup wrapper because tests only check outputs; or pasting internal implementation traces into a shared board post that `Verifier` reads in Stage 1.

@@ -38,7 +38,7 @@ Keep `Architect`, `Implementer`, and **one `Verifier`** for Tier A. `Architect` 
   - **`feasible`:** Evidence supports this revision; apply §2's freeze gate.
   - **`evidenced blocker`:** Pause the affected part with reproducible evidence; `Implementer` adjusts if implementation-only, or `Architect` & `Verifier` renegotiate affected clauses (escalate if beyond authority).
   - **`unverified`:** Unknowns that could invalidate shared commitments block freezing that part; integration-only metrics are tracked as explicit pending obligations with workload, threshold source, and owner.
-- **Buildable Contract Surface & Discriminating Checks:** Prefer an existing implementation, production-isomorphic minimal consumer, or protocol fixture so consumers build immediately. Use a **test-only failing stub** only when no implementation exists (exclude from production targets). Verify critical tests **distinguish known-good from relevant known-bad behaviors** (not merely stub throws), and confirm the final integrated candidate binds the real implementation.
+- **Buildable Contract Surface & Discriminating Checks:** Prefer an existing implementation, production-isomorphic minimal consumer, or protocol fixture so consumers build immediately. Use a **test-only failing stub** only when no implementation exists (exclude from production targets). Pure refactors should keep existing behavior tests Green; a dummy stub that throws on every call proves only that the stub is unusable—verify critical checks **distinguish known-good from relevant known-bad behaviors** (e.g., swapping two same-typed fields to confirm the check catches it), and confirm the final integrated candidate binds the real implementation.
 
 ---
 

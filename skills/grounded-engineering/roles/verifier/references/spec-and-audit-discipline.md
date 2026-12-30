@@ -6,6 +6,8 @@ Playbook for verifying spec feasibility before dispatching work, writing non-bri
 
 ## 1. Spec Feasibility Pre-Flight Check (Before Dispatching Implementation)
 
+> **Role blindness boundary:** During spec consensus, `Architect` and `Verifier` check public contracts, stated requirements, pinned public APIs, and observable behavior. `Implementer` traces internal reuse and reports contract-facing evidence separately from implementation notes. `Verifier` independently verifies what is observable; if a material claim remains unsupported, keep it open. Internal tracing by `Verifier` starts only after required Stage 1 checks pass. Solo code review may trace directly and must disclose prior exposure when independence matters.
+
 Structural spec linting (e.g., `strict` validation) only checks document syntax—never logical closure, necessity, or library feasibility. Before handing a spec to an implementer, run a 1-to-1 closure check:
 
 - **Check what already does this—feasibility alone is not a reason to pass:** Trace existing entry points and mechanisms in the codebase first. If an existing component already meets the goal unchanged or via a small extension, or if a clearly simpler alternative exists, report it even when the proposed spec is feasible.

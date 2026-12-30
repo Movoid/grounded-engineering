@@ -267,7 +267,8 @@ spawn(helper_bin, {data_dir, host, port, venue, mode});
 - **Repeated low-level boilerplate:** Copy-pasting the same 30-line `sqlite3_prepare_v2`/bind/step/finalize loop, HTTP status-mapping switch, or JSON decoding sequence across sibling files.
 
 **Good**
-- **Name every non-trivial value and logic block:** Give every meaningful constant a named `constexpr` variable (at the narrowest appropriate scope); move multi-line SQL or templates into dedicated source files (e.g., `sql/*.sql`) embedded at build time (e.g., CMake `configure_file` / `#embed`) so runtime remains self-contained while source stays reviewable and syntax-highlighted. Extract compound boolean conditions and non-trivial formulas into meaningfully named `constexpr`/helper functions (e.g., `is_rfc3986_unreserved(char)`).
+- **Name every non-trivial value and logic block (distinguishing fixed constants from tunable parameters):** First separate fixed protocol/ABI/safety constants (named `constexpr` at the narrowest scope) from tunable runtime parameters (loaded from config per §12). Move multi-line SQL or templates into dedicated source files (e.g., `sql/*.sql`) embedded at build time (e.g., CMake `configure_file` / `#embed`) so runtime remains self-contained while source stays reviewable and syntax-highlighted. Extract compound boolean conditions and non-trivial formulas into meaningfully named `constexpr`/helper functions (e.g., `is_rfc3986_unreserved(char)`).
+- **Keep SQL column/value mapping explicit and local to its owner:** A schema change must not silently redirect a value. An explicit column list with a checked typed binder can meet this rule; a `?` placeholder alone does not establish a defect. Exercise a round trip with distinct values for two same-typed fields to prove mapping correctness; during review, cite a binding project rule or show the swapped/missing field and its consequence before blocking (accept equivalent safe mappings).
 - **Check the repo's Asset Inventory before writing any primitive:** Reuse already-linked third-party libraries (e.g., `absl/strings/ascii.h`) or existing internal SDKs first.
 - **Put genuinely needed hot leaf helpers in ONE narrow `constexpr`/inline header:** Never duplicate them across `.cpp` anonymous namespaces, never hide hot 1-line character/math predicates in a separate non-inline `.cpp` TU (which blocks cross-TU inlining without LTO), and never dump unrelated helpers into a kitchen-sink `utils.h` that bloats compile dependencies.
 - **Extract repeated low-level boilerplate** (SQLite statement lifecycle, HTTP error mapping, typed JSON decoding) into a focused, strongly-typed RAII/helper wrapper inside its owning layer.
@@ -275,7 +276,7 @@ spawn(helper_bin, {data_dir, host, port, venue, mode});
 
 ---
 
-## 7. Orthogonal Configuration vs. Hardcoded Runtime Constants
+## 12. Orthogonal Configuration vs. Hardcoded Runtime Constants
 
 **Bad (Hardcoded Tuning Literals & Coupled Parallel Knobs)**
 - Baking operational or tuning parameters with no single proven optimal value (poll intervals, retry backoffs, timeouts, queue capacities, batch limits) as compile-time constants inside server or worker code.
