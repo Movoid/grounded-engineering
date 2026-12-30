@@ -19,6 +19,14 @@ Keep `Architect`, `Implementer`, and **one `Verifier`** for Tier A. `Architect` 
 | **Verifier** | Independent expectations & counterexamples, Stage 1 blind black-box acceptance, Stage 2 contract/risk/hygiene audit & triage | [roles/verifier/verifier.md](../roles/verifier/verifier.md) |
 | **Implementer** | Real-path tracing, evidenced pre-freeze feasibility sign-off, clean implementation & white-box TDD, buildable surface, candidate assembly | [roles/implementer/implementer.md](../roles/implementer/implementer.md) |
 
+**How roles decide together (inter-role authority, not just individual duties):**
+
+| Pair | Decision Relationship | Authority Boundary |
+| :--- | :--- | :--- |
+| **`Architect ↔ Verifier`** | **Peer consensus** *(design ↔ falsification)* | Both must explicitly confirm the **exact same revision**; neither can unilaterally impose or relax shared commitments. |
+| **`Verifier ↔ Implementer`** | **Pre-freeze:** blind spec ↔ narrow fact-only feasibility check<br>**Post-freeze:** independent judge ↔ builder | Pre-freeze, `Implementer` has a **fact-only engineering veto** (not scope/taste authority) and **revising the spec still requires `Architect ↔ Verifier` consensus**. Post-freeze, `Verifier` judges independently and neither speaks or signs off for the other. |
+| **`Architect ↔ Implementer`** | **Public boundary ↔ autonomous internal execution** | `Architect` sets layer boundaries, `Non-Goals`, and arbitrates `Spec-Dispute` without micromanaging internal implementation; `Implementer` owns internal craft within the frozen contract. |
+
 **Risk-driven tiering (match risk and context economics, not diff size):**
 - **Tier A (Architectural / New SDK / Stateful / External-Protocol / Concurrency- or Compatibility-Sensitive):** Separate **Main Verifier** and **Main Implementer** sessions so implementation debug logs never pollute `Verifier`. A **1-line memory-order, timeout, or queue-bound change**—or a directory move altering runtime lookup, dynamic loading, or build options—belongs in Tier A.
 - **Tier B (Low-Risk Mechanical / Tooling / Well-Gated Pure Style or Structural Moves):** **Default to a single agent** with a concise ~10-line verifiable acceptance brief (goal, deterministic checks, stopping conditions). Disclose self-review and stop at any gate requiring independent approval.
