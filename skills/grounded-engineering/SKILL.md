@@ -27,8 +27,11 @@ description: >-
 > **2. Valid External Verifier First**
 > An LLM has no stable objective prior. Ground every milestone in an external verifier matched to the claim: **executable/empirical oracles** (native compiler/type-system/linker/build checks first, then sanitizers, independent black-box tests, measurements), **primary-source ground truth**, **independent unprimed review** (complement only), and **human owner** (intent, trade-offs, authorization). Keep expectations independent of the candidate; change a test, threshold, data scope, or timing boundary only on **independent evidence** (rechecking known-good/bad cases and baselines). Count an informative negative result that rules out a credible hypothesis as progress; when retries improve neither outcome nor evidence, pivot or stop. No valid verifier for a critical premise → stop and acquire one.
 
-> **3. Passing Checks ≠ Meeting Requirements**
-> Passing all applicable mandatory checks is a necessary lower bound, never a sufficient proof of compliance. Dynamic checks only cover the inputs and schedules they exercise, and automated tools cannot certify every requirement or design boundary. For each affected obligation, verify how the final deliverable satisfies it and what the evidence actually covers—keep unsupported mandatory claims open, reuse valid evidence, and stop once agreed exit criteria are met.
+> **3. Separate the Programmatic Layer from the Semantic Layer (`Passing Checks ≠ Meeting Requirements`)**
+> Every role operates across two distinct layers—neither replaces the other:
+> - **Programmatic Layer** *(compilers, tests, sanitizers, linters, schemas, thresholds, checklists)*: enforces objective lower bounds and catches regressions deterministically, but cannot judge real-world intent or architectural soundness.
+> - **Semantic Layer** *(alignment with target end-state, domain semantics, real ownership, and future evolution)*: judges whether the roadmap, acceptance criteria, and implementation actually advance the real goal rather than satisfying literal proxies.
+> Apply both layers across **planning, design, implementation, and verification**—keep unsupported mandatory claims open, reuse valid programmatic evidence, and pivot or stop whenever programmatic compliance diverges from semantic intent.
 
 > **4. Mandatory Stopping Conditions**
 > Never start a non-trivial task or loop without declaring both **Success Exit** (exact verifiable criteria upon which you deliver and stop) and **Circuit-Breaker Stop** (retry/review cap, scope/authority trigger, or blocker upon which you halt and escalate).
