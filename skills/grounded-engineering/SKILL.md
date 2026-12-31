@@ -33,7 +33,9 @@ description: >-
 > **4. Mandatory Stopping Conditions**
 > Never start a non-trivial task or loop without declaring both **Success Exit** (exact verifiable criteria upon which you deliver and stop) and **Circuit-Breaker Stop** (retry/review cap, scope/authority trigger, or blocker upon which you halt and escalate).
 
-## Role Router (Load Your Active Hat First)
+## Role Router & Workstream Separation (Load Your Active Hat First)
+
+**Separate workstream modes — never mix distinct engineering jobs into one overloaded slice.** Keep `Investigate` (read-only fact-finding), `Design` (architecture/contracts/invariants), `Implement ∥ Black-Box Verify` (parallel building & independent testing), `Refactor & Extract` (behavior-preserving modularization & SDK rebalancing), and `Cleanup` (mechanical hygiene/tooling) as distinct, composable stages (parallelize independent tracks wherever possible). Mixing refactoring, new features, and test-harness construction into one slice bloats constraints and degrades quality.
 
 **Default to Solo unless a team role is assigned.** Solo describes staffing, not low risk. If the work is authorized but delegation is not, retain the checks warranted by the risk and leave unmet independent gates open (if the work itself is unauthorized, do not start). A normal diff review may inspect code directly, but **cannot certify a blind Stage 1**. Split roles only within authorization.
 
